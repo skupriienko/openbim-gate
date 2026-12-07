@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ifc43-ids-openbim-gate"
+version = "1.0.0"
+description = "Zero-dependency buildingSMART IFC 4.3 STEP/XML & Information Delivery Specification (IDS 1.0) OpenBIM Facet (Entity/PropertySet/Classification/Material) Verifier"
+readme = "README.md"
+authors = [
+  { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSE-COMMERCIAL.md", "NOTICE"]
+requires-python = ">=3.11"
+keywords = [
+  "ifc43",
+  "ids",
+  "openbim",
+  "buildingsmart",
+  "bim",
+  "step",
+  "iso-10303-21",
+  "ifcxml",
+  "aec",
+  "mcp"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Software Development :: Quality Assurance",
+  "Typing :: Typed"
+]
+dependencies = []
+
+[project.scripts]
+ifc43-ids-openbim-gate = "ifc43_ids_openbim_gate.cli:main"
+ifc43-ids-openbim-gate-mcp = "ifc43_ids_openbim_gate.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/ifc43-ids-openbim-gate"
+Repository = "https://github.com/skupriienko/ifc43-ids-openbim-gate.git"
+Issues = "https://github.com/skupriienko/ifc43-ids-openbim-gate/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ifc43_ids_openbim_gate = ["py.typed"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-v --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "S"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+disallow_untyped_defs = true
