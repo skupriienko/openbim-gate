@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for ifc43-ids-openbim-gate."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for openbim-gate."""
 
 from __future__ import annotations
 
@@ -6,15 +6,15 @@ import json
 import sys
 from typing import Any, TextIO
 
-from ifc43_ids_openbim_gate import __version__
-from ifc43_ids_openbim_gate.engine import (
+from openbim_gate import __version__
+from openbim_gate.engine import (
     check_ifc_schema_version,
     check_single_entity_dict,
     parse_ids_xml,
     parse_ifc,
     verify_ifc_against_ids,
 )
-from ifc43_ids_openbim_gate.license_guard import check_license
+from openbim_gate.license_guard import check_license
 
 PROTOCOL_VERSION = "2026-07-28"
 MAX_MESSAGE_BYTES = 4 * 1024 * 1024  # 4 MiB guard
@@ -150,7 +150,7 @@ def handle_request(msg: dict[str, Any]) -> dict[str, Any] | None:
             {
                 "protocolVersion": PROTOCOL_VERSION,
                 "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "ifc43-ids-openbim-gate", "version": __version__},
+                "serverInfo": {"name": "openbim-gate", "version": __version__},
             },
         )
 
@@ -221,7 +221,7 @@ def serve_stdio(stdin: TextIO = sys.stdin, stdout: TextIO = sys.stdout) -> int:
 
 
 def main() -> int:
-    """Entry point for ifc43-ids-openbim-gate-mcp."""
+    """Entry point for openbim-gate-mcp."""
     return serve_stdio()
 
 

@@ -6,7 +6,7 @@ import re
 import xml.etree.ElementTree as ET
 from typing import Any
 
-from ifc43_ids_openbim_gate.models import (
+from openbim_gate.models import (
     ClassificationFacet,
     EntityFacet,
     IdsSpecification,

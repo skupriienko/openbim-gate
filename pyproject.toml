@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ifc43-ids-openbim-gate"
-version = "1.0.0"
-description = "Zero-dependency buildingSMART IFC 4.3 STEP/XML & Information Delivery Specification (IDS 1.0) OpenBIM Facet (Entity/PropertySet/Classification/Material) Verifier"
+name = "openbim-gate"
+version = "1.0.1"
+description = "Stop BIM handover rejections before site coordination. Verifies IFC 4.3 STEP/XML models against buildingSMART IDS 1.0 Entity, PropertySet, Classification, and Material facets offline."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -42,19 +42,19 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
-ifc43-ids-openbim-gate = "ifc43_ids_openbim_gate.cli:main"
-ifc43-ids-openbim-gate-mcp = "ifc43_ids_openbim_gate.mcp_server:main"
+openbim-gate = "openbim_gate.cli:main"
+openbim-gate-mcp = "openbim_gate.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/ifc43-ids-openbim-gate"
-Repository = "https://github.com/skupriienko/ifc43-ids-openbim-gate.git"
-Issues = "https://github.com/skupriienko/ifc43-ids-openbim-gate/issues"
+Homepage = "https://github.com/skupriienko/openbim-gate"
+Repository = "https://github.com/skupriienko/openbim-gate.git"
+Issues = "https://github.com/skupriienko/openbim-gate/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-ifc43_ids_openbim_gate = ["py.typed"]
+openbim_gate = ["py.typed"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"
@@ -77,3 +77,7 @@ python_version = "3.11"
 strict = true
 warn_unused_configs = true
 disallow_untyped_defs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/openbim_gate"]
+tests_dir = ["tests"]

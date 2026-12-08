@@ -1,25 +1,47 @@
-# ifc43-ids-openbim-gate
+# `openbim-gate`
 
-Zero-dependency **buildingSMART IFC 4.3 STEP/XML** & **Information Delivery Specification (IDS 1.0)** OpenBIM Facet (**Entity / PropertySet / Classification / Material**) Verifier.
+![Version](https://img.shields.io/badge/version-1.0.1-blue)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 
-## Features
+**buildingSMART IFC 4.3 & IDS 1.0 OpenBIM Verifier** — Stop BIM handover rejections before site coordination. Verifies IFC 4.3 STEP/XML models against buildingSMART IDS 1.0 Entity, PropertySet, Classification, and Material facets offline.
 
-- **IFC 4.3 STEP (`ISO-10303-21`) & IFCXML Parser**: Parses `FILE_SCHEMA` (`IFC4X3_ADD2`, `IFC4X3`, `IFC4`, `IFC2X3`), entities (`IFCWALL`, `IFCSLAB`, etc.), `IFCPROPERTYSET` / `IFCPROPERTYSINGLEVALUE` via `IFCRELDEFINESBYPROPERTIES`, `IFCCLASSIFICATIONREFERENCE` via `IFCRELASSOCIATESCLASSIFICATION`, and `IFCMATERIAL` / `IFCMATERIALLAYERSET` via `IFCRELASSOCIATESMATERIAL`.
-- **IDS 1.0 Facet Verifier**: Evaluates `entity`, `property`, `classification`, and `material` applicability and requirement facets, supporting exact `simpleValue`, `xs:pattern` regex, and `xs:enumeration` restrictions.
-- **XXE & Size Guards**: Blocks `<!DOCTYPE` / `<!ENTITY` XML payloads and enforces a 16 MiB XML / 4 MiB MCP frame guard.
-- **MCP 2026-07-28 Stdio Server**: Exposes 5 deterministic JSON-RPC 2.0 tools over stdio.
+## Why This Exists
 
-## Usage
+AEC teams fail client BIM handover gates when IFC 4.3 deliverables miss required IDS 1.0 PropertySets, Uniclass/OmniClass classifications, or material assignments. Discovering missing facets at milestone sign-off forces costly model rework.
 
-Requires Python `>= 3.11` with zero third-party runtime dependencies.
+## Quickstart & Verified Examples
+
+Install editable or from source in Python 3.11+:
 
 ```bash
-ifc43-ids-openbim-gate validate model.ifc --ids spec.ids --json
-ifc43-ids-openbim-gate inspect-ifc model.ifc --json
-ifc43-ids-openbim-gate-mcp
+pip install -e .
+openbim-gate healthcheck --json
+python examples/quickstart.py
 ```
 
-## Licensing
+Key capabilities:
 
-- **Core**: Apache License, Version 2.0 ([LICENSE](LICENSE)).
-- **Enterprise / Commercial**: Common Paper SLA v1.0 ([LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md)).
+- **Zero Runtime Python Dependencies:** Runs on Python `>=3.11` standard library.
+- **Deterministic Validation:** Repeatable pass/fail outputs suited for CI/CD gates and pre-flight audits.
+- **MCP Server (`openbim-gate-mcp`):** Exposes deterministic validation tools over stdio MCP.
+
+## Technical Architecture & Specialist Reference
+
+See [docs/spec.md](docs/spec.md) for the full technical specification, schema rules, and exit codes.
+
+- `src/openbim_gate/__init__.py`: Public Python API (23 exported symbols).
+- `src/openbim_gate/cli.py`: CLI entrypoint supporting `validate, inspect-ifc, inspect-ids, check-schema, healthcheck` subcommands.
+- `src/openbim_gate/mcp_server.py`: Stdio MCP server entrypoint (`openbim-gate-mcp`).
+- `examples/quickstart.py`: Runnable end-to-end verification script.
+- `tests/`: Unit, integration, property, and mutation/fuzz test suites.
+
+## When NOT to Use
+
+- **Not a 3D Geometry Kernel:** Audits IFC 4.3 STEP/XML metadata and IDS 1.0 facets rather than rendering 3D meshes or clash geometry.
+- **Not an Authoring Tool Plugin:** Runs standalone in Python CI/CD pipelines without Revit, Archicad, or Blender.
+- **Not a bSDD Online Client:** Evaluates local IDS XML specifications deterministically offline.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/

@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from ifc43_ids_openbim_gate.engine import (
+from openbim_gate.engine import (
     check_ifc_schema_version,
     parse_ifc_xml,
     verify_ifc_against_ids,
 )
-from ifc43_ids_openbim_gate.license_guard import check_license
+from openbim_gate.license_guard import check_license
 
 
 def test_valid_ifc43_step_passes_ids(sample_ifc_step: str, sample_ids_xml: str) -> None:

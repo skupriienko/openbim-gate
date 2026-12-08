@@ -1,4 +1,4 @@
-"""Shared fixtures for ifc43-ids-openbim-gate test suite."""
+"""Shared fixtures for openbim-gate test suite."""
 
 from __future__ import annotations
 

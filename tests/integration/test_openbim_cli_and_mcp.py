@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from ifc43_ids_openbim_gate import cli
-from ifc43_ids_openbim_gate.mcp_server import PROTOCOL_VERSION, serve_stdio
+from openbim_gate import cli
+from openbim_gate.mcp_server import PROTOCOL_VERSION, serve_stdio
 
 
 def test_cli_all_subcommands(

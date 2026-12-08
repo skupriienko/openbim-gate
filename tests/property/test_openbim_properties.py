@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ifc43_ids_openbim_gate.engine import SUPPORTED_IFC43_SCHEMAS, check_ifc_schema_version, verify_ifc_against_ids
+from openbim_gate.engine import SUPPORTED_IFC43_SCHEMAS, check_ifc_schema_version, verify_ifc_against_ids
 
 
 def test_property_all_ifc43_schemas_accepted(sample_ifc_step: str) -> None:

@@ -5,8 +5,8 @@ from __future__ import annotations
 import io
 import json
 
-from ifc43_ids_openbim_gate.engine import parse_ids_xml, parse_ifc
-from ifc43_ids_openbim_gate.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
+from openbim_gate.engine import parse_ids_xml, parse_ifc
+from openbim_gate.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
 
 
 def test_fuzz_malformed_step_and_ids_never_crash() -> None:

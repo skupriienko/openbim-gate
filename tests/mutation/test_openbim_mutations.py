@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ifc43_ids_openbim_gate.engine import verify_ifc_against_ids
+from openbim_gate.engine import verify_ifc_against_ids
 
 
 def test_mutation_invalid_fire_rating_property_detected(sample_ifc_step: str, sample_ids_xml: str) -> None:

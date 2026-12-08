@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ifc43_ids_openbim_gate.engine import (
+from openbim_gate.engine import (
     SUPPORTED_IFC43_SCHEMAS,
     check_entity_facets,
     check_ifc_schema_version,
@@ -13,8 +13,8 @@ from ifc43_ids_openbim_gate.engine import (
     parse_ifc_xml,
     verify_ifc_against_ids,
 )
-from ifc43_ids_openbim_gate.license_guard import LicenseStatus, check_license
-from ifc43_ids_openbim_gate.models import (
+from openbim_gate.license_guard import LicenseStatus, check_license
+from openbim_gate.models import (
     ClassificationFacet,
     EntityFacet,
     IdsSpecification,
@@ -28,7 +28,7 @@ from ifc43_ids_openbim_gate.models import (
     ValueConstraint,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "SUPPORTED_IFC43_SCHEMAS",

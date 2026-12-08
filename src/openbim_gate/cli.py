@@ -1,4 +1,4 @@
-"""Command-line interface for ifc43-ids-openbim-gate."""
+"""Command-line interface for openbim-gate."""
 
 from __future__ import annotations
 
@@ -7,8 +7,8 @@ import json
 import sys
 from pathlib import Path
 
-from ifc43_ids_openbim_gate import __version__
-from ifc43_ids_openbim_gate.engine import (
+from openbim_gate import __version__
+from openbim_gate.engine import (
     check_ifc_schema_version,
     parse_ids_xml,
     parse_ifc,
@@ -18,7 +18,7 @@ from ifc43_ids_openbim_gate.engine import (
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="ifc43-ids-openbim-gate",
+        prog="openbim-gate",
         description="buildingSMART IFC 4.3 STEP/XML & IDS 1.0 OpenBIM Facet Verifier",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -48,7 +48,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Entry point for ifc43-ids-openbim-gate CLI."""
+    """Entry point for openbim-gate CLI."""
     parser = _build_parser()
     args = parser.parse_args(argv)
 
@@ -57,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.as_json:
             print(json.dumps(payload))
         else:
-            print(f"ifc43-ids-openbim-gate {__version__} OK (IFC4X3_ADD2 / IDS 1.0)")
+            print(f"openbim-gate {__version__} OK (IFC4X3_ADD2 / IDS 1.0)")
         return 0
 
     if args.command == "inspect-ids":
