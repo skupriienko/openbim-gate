@@ -28,7 +28,7 @@ from openbim_gate.models import (
     ValueConstraint,
 )
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 __all__ = [
     "SUPPORTED_IFC43_SCHEMAS",
