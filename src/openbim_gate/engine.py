@@ -70,7 +70,7 @@ def _parse_xml_safe(xml_data: str | bytes) -> tuple[ET.Element | None, list[Vali
         return None, findings
 
     try:
-        root = ET.fromstring(xml_bytes)  # noqa: S314
+        root = ET.fromstring(xml_bytes)  # noqa: S314  # nosec B314
     except ET.ParseError as exc:
         findings.append(
             ValidationFinding(
@@ -521,8 +521,7 @@ def _entity_is_applicable(ent: IfcEntityRecord, spec: IdsSpecification) -> bool:
 
     if spec.applicability_classifications:
         matched_cls = any(
-            _matches_constraint(sys_name, cf.system)
-            and (cf.value is None or _matches_constraint(val, cf.value))
+            _matches_constraint(sys_name, cf.system) and (cf.value is None or _matches_constraint(val, cf.value))
             for cf in spec.applicability_classifications
             for sys_name, val in ent.classifications
         )
@@ -601,8 +600,7 @@ def check_entity_facets(ent: IfcEntityRecord, spec: IdsSpecification) -> list[Va
 
     for cf in spec.req_classifications:
         matched_cls = any(
-            _matches_constraint(sys_name, cf.system)
-            and (cf.value is None or _matches_constraint(val, cf.value))
+            _matches_constraint(sys_name, cf.system) and (cf.value is None or _matches_constraint(val, cf.value))
             for sys_name, val in ent.classifications
         )
         if not matched_cls:

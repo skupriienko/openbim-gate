@@ -121,10 +121,7 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(report.to_dict()))
         else:
             state = "PASS" if report.valid else "FAIL"
-            print(
-                f"IFC 4.3 + IDS 1.0 Gate: {state} "
-                f"(errors={report.error_count}, warnings={report.warning_count})"
-            )
+            print(f"IFC 4.3 + IDS 1.0 Gate: {state} (errors={report.error_count}, warnings={report.warning_count})")
             for finding in report.findings:
                 print(f"  [{finding.severity.value.upper()}] {finding.code}: {finding.message}")
         return 0 if report.valid else 1
